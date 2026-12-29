@@ -437,7 +437,7 @@ const landView=()=>`<main class="land"><div class="row" style="justify-content:s
  <h2>THE BOARD</h2><p style="margin-bottom:18px">Every rep moves you forward. Finish the lap and you rest in the middle while everyone else keeps working.</p>
  ${boardHTML('<div class="num" id="dn">0</div><div class="lbl">REPS DONE</div>')}
  <h2>HOW IT WORKS</h2><ul class="rules"><li><b>PICK YOUR REP</b>Push-ups, squats or pull-ups. Set your own starting number.</li><li style="--c:var(--pink)"><b>SHOW UP DAILY</b>Add one rep each day, or keep the same number all year.</li><li style="--c:var(--green)"><b>KEEP THE STREAK</b>Miss a day and you owe it by the next midnight.</li><li style="--c:var(--gold)"><b>PLAY TOGETHER</b>Share a team, a feed and a leaderboard.</li></ul>
- <h2>YOUR DATA</h2><p class="dim">Only your team sees your days, notes and photos. No ads. You can download your data or delete your account any time.</p></main>
+ <h2>YOUR DATA</h2><p class="dim">Your team sees your days, notes and photos. The app’s admin page shows your name, team and reps, but not your notes or photos. No ads. You can download your data or delete your account any time.</p></main>
  <div class="cta"><button class="btn" data-a="auth" data-m="signup">START DAY 1</button></div>`;
 function demoBoard(){const bd=$('#bd'),P=[[1,5,1],[4,3,0],[2,4,.4],[0,0,.7]].map(([a,c],i)=>({id:'d'+i,r:0,t:100,done:false,me:i===3,html:sprite(a,c,i===3?'band':null),color:COL[c]}));
   const step=()=>{if(P.every(p=>p.done))P.forEach(p=>{p.r=0;p.done=false});else for(const p of P){if(p.done)continue;p.r=Math.min(100,p.r+[7,5,9,8][+p.id[1]]);if(p.r>=100)p.done=true}
